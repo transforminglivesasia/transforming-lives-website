@@ -21,7 +21,7 @@ const PROFILES = {
   },
   '/teresachua': {
     title: 'Teresa Chua | Transforming Lives',
-    desc: 'Teresa Chua is an Executive Function Coach, Parent Support and Facilitator at Transforming Lives, supporting working adults and parents with strengths-based, practical strategies.',
+    desc: 'Teresa Chua is an Executive Function Coach, Parent Support Coach and Facilitator at Transforming Lives, supporting working adults and parents with strengths-based, practical strategies.',
     image: `${BASE}/images/teresa-chua.png`,
   },
   '/alisacheng': {
