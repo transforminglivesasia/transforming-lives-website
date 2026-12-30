@@ -3383,7 +3383,7 @@
       <p style="font-size:13px;color:rgba(0,0,0,0.4);font-style:italic;line-height:1.6;margin-bottom:var(--sp6)">Articles are published in a personal capacity and do not imply endorsement or affiliation by any organisation unless stated.</p>
       <p class="label">Latest</p>
       <h2 class="h-sub" style="margin-top:12px">Recent Articles</h2>
-      <div class="blog-latest-grid stagger">
+      <div class="blog-latest-grid stagger" id="blog-latest">
         <a class="blog-card nb lift" href="https://www.linkedin.com/pulse/seeing-person-behind-behaviour-moonlake-lee-tdr7c/" target="_blank" rel="noopener">
           <div class="blog-card-top" style="background:var(--teal)"></div>
           <div class="blog-card-body">
@@ -3415,9 +3415,9 @@
 
   <section style="padding:var(--sp10) 0;background:var(--off-white)">
     <div class="container">
-      <p class="label">69 Articles</p>
+      <p class="label" id="blog-count">69 Articles</p>
       <h2 class="h-sub" style="margin-top:12px">Browse by Topic</h2>
-      <div class="blog-topics-grid stagger">
+      <div class="blog-topics-grid stagger" id="blog-topics">
       <div class="blog-topic-panel" data-color="gold">
         <div class="blog-topic-head">
           <span class="blog-topic-name"><span class="blog-topic-icon">🧠</span>Executive Function</span>
@@ -4940,9 +4940,9 @@
 
   // Init on first load
   /* ── Blog topic panels — cap at 5 items, toggle remainder ── */
-  function initBlogPanels() {
+  function initBlogPanels(root) {
     const MAX = 5;
-    document.querySelectorAll('.blog-topic-links').forEach(list => {
+    (root || document).querySelectorAll('.blog-topic-links').forEach(list => {
       const items = Array.from(list.querySelectorAll('li'));
       if (items.length <= MAX) return;
       const extra = items.slice(MAX);
@@ -4960,6 +4960,103 @@
       wrap.appendChild(btn);
       list.parentElement.appendChild(wrap);
     });
+  }
+
+
+  /* ── Blog: article list comes from the Google Sheet via /api/blog-articles ──
+     Sheet columns: Title | Link | Topics (comma-separated) | Date | Summary | Show
+     Row order = newest first. The first 3 rows become "Recent Articles".
+     If the list can't be loaded, the articles already in the HTML stay. */
+  const BLOG_TOPICS = [
+    ['Executive Function','🧠','gold'],['Parenting','👪','warm'],['Emotions','❤️','indigo'],['Medication','💊','gold'],
+    ['Workplace','💼','slate'],['Burnout','🔋','gold'],['Careers','📈','slate'],['Diagnosis','🔍','teal'],
+    ['Exercise','🏃','gold'],['Faith','🙏','warm'],['Financial','💰','gold'],['Healthcare','🩺','gold'],
+    ['Mindset','💭','indigo'],['Relationships','🤝','warm'],['Self-Care','🌿','gold'],['Sleep','🌙','gold'],
+    ['Strategies','🛠️','gold'],['Awareness','💡','teal'],['Event','📅','warm'],['Girls with ADHD','💜','teal'],
+    ['Goal Setting','🎯','gold'],['Hope','🌱','indigo'],['Mental Health','🧘','indigo'],['Misconceptions','🔎','teal'],
+    ['Philanthropy','🤲','warm'],['Reflection','✨','indigo'],['School','📚','teal'],['Strengths','⭐','teal'],
+    ['Twice Exceptional','🌟','teal'],['Volunteering','🙋','warm']
+  ];
+  function parseCSV(text) {
+    const rows = []; let row = [], f = '', q = false;
+    text = text.replace(/^\uFEFF/, '');
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; }
+        else f += c;
+      } else if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && text[i + 1] === '\n') i++;
+        row.push(f); rows.push(row); row = []; f = '';
+      } else f += c;
+    }
+    if (f !== '' || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+  function blogEsc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function renderBlog(text) {
+    const rows = parseCSV(text);
+    if (rows.length < 2) return;
+    const head = rows[0].map(h => h.trim().toLowerCase());
+    const col = n => head.indexOf(n);
+    const iT = col('title'), iL = col('link'), iTp = col('topics'), iD = col('date'), iS = col('summary'), iSh = col('show');
+    if (iT < 0 || iL < 0) return;
+    const get = (r, i) => (i >= 0 && r[i] != null ? r[i].trim() : '');
+    const arts = rows.slice(1).map(r => ({
+      title: get(r, iT), link: get(r, iL), date: get(r, iD), summary: get(r, iS),
+      topics: get(r, iTp).split(/[,;]/).map(t => t.trim()).filter(Boolean),
+      show: get(r, iSh).toLowerCase()
+    })).filter(a => a.title && /^https:\/\//i.test(a.link) && !['no', 'n', 'hide', 'false'].includes(a.show));
+    if (!arts.length) return;
+
+    const latest = document.getElementById('blog-latest');
+    const topicsEl = document.getElementById('blog-topics');
+    const countEl = document.getElementById('blog-count');
+    if (!latest || !topicsEl) return;
+    const link = a => 'href="' + blogEsc(a.link) + '" target="_blank" rel="noopener"';
+
+    latest.innerHTML = arts.slice(0, 3).map((a, i) =>
+      '<a class="blog-card nb lift" ' + link(a) + '>' +
+        '<div class="blog-card-top" style="background:var(--' + (i % 2 ? 'gold' : 'teal') + ')"></div>' +
+        '<div class="blog-card-body">' +
+          '<div class="blog-meta"><span class="blog-cat">' + blogEsc(a.topics[0] || 'Article') + '</span>' +
+            (a.date ? '<span class="blog-date">' + blogEsc(a.date) + '</span>' : '') + '</div>' +
+          '<h3>' + blogEsc(a.title) + '</h3>' +
+          (a.summary ? '<p>' + blogEsc(a.summary) + '</p>' : '') +
+        '</div></a>').join('');
+
+    const meta = {}; const order = [];
+    BLOG_TOPICS.forEach(([n, icon, color]) => { meta[n.toLowerCase()] = { name: n, icon, color, items: [] }; order.push(n.toLowerCase()); });
+    const extraColors = ['teal', 'gold', 'indigo', 'warm', 'slate'];
+    arts.forEach(a => {
+      (a.topics.length ? a.topics : ['Other']).forEach(t => {
+        const k = t.toLowerCase();
+        if (!meta[k]) { meta[k] = { name: t, icon: '📝', color: extraColors[(order.length) % extraColors.length], items: [] }; order.push(k); }
+        meta[k].items.push(a);
+      });
+    });
+    topicsEl.innerHTML = order.map(k => meta[k]).filter(t => t.items.length).map(t =>
+      '<div class="blog-topic-panel" data-color="' + t.color + '">' +
+        '<div class="blog-topic-head">' +
+          '<span class="blog-topic-name"><span class="blog-topic-icon">' + t.icon + '</span>' + blogEsc(t.name) + '</span>' +
+          '<span class="blog-topic-count">' + t.items.length + (t.items.length === 1 ? ' article' : ' articles') + '</span>' +
+        '</div>' +
+        '<ul class="blog-topic-links">' + t.items.map(a => '<li><a ' + link(a) + '>' + blogEsc(a.title) + '</a></li>').join('') + '</ul>' +
+      '</div>').join('');
+    if (countEl) countEl.textContent = arts.length + (arts.length === 1 ? ' Article' : ' Articles');
+
+    [latest, topicsEl].forEach(g => Array.from(g.children).forEach((c, i) => c.style.setProperty('--i', i)));
+    initBlogPanels(topicsEl);
+  }
+  function loadBlogArticles() {
+    fetch('/api/blog-articles', { cache: 'no-cache' })
+      .then(r => (r.ok ? r.text() : Promise.reject(r.status)))
+      .then(renderBlog)
+      .catch(() => { /* keep the articles already on the page */ });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -4982,6 +5079,7 @@
     }
     setTimeout(initReveals, 80);
     initBlogPanels();
+    loadBlogArticles();
 
   });
 </script>
