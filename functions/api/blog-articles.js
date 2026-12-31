@@ -30,7 +30,9 @@ export async function onRequestGet({ request, env, waitUntil }) {
       const res = await fetch(src, { redirect: 'follow' });
       const text = res.ok ? await res.text() : '';
       // A sheet that isn't published returns a Google sign-in page, not CSV: ignore that.
-      if (/^\uFEFF?"?Title"?\s*,/i.test(text)) {
+      // Columns may be in any order; Title and Link must be there.
+      const header = text.replace(/^\uFEFF/, '').split(/\r?\n/, 1)[0].toLowerCase().split(',').map(h => h.replace(/"/g, '').trim());
+      if (header.includes('title') && header.includes('link')) {
         const out = csvResponse(text, 'sheet');
         waitUntil(cache.put(key, out.clone()));
         return out;
