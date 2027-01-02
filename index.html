@@ -1434,7 +1434,7 @@
   <a onclick="showPage('media');closeMenu()">Media</a>
   <a onclick="showPage('testimonials');closeMenu()">What People Say</a>
   <a onclick="showPage('opportunities');closeMenu()">Opportunities</a>
-  <a href="https://bit.ly/TL-enquiry" target="_blank" rel="noopener">Get in Touch ↗</a>
+  <a href="https://bit.ly/TL-enquiry" target="_blank" rel="noopener" id="mobile-contact">Get in Touch ↗</a>
 </div>
 
 
@@ -3846,6 +3846,7 @@
       <p class="label">On Stage &amp; In Conversation</p>
       <h1 class="h-section">Speaking &amp; Events</h1>
       <p class="body-lg">Talks, panels, and facilitation on neurodivergence, executive function, and strengths-based approaches — for organisations, schools, and communities.</p>
+      <a href="https://bit.ly/booking-enquiry-TL" target="_blank" rel="noopener" class="btn btn-black btn-lg" style="margin-top:var(--sp4);display:inline-block;text-decoration:none">Book a Talk →</a>
     </div>
   </section>
 
@@ -4179,7 +4180,7 @@
           <p class="label">Signature Topics</p>
           <h2 class="h-sub" style="margin-top:12px">What We Speak On</h2>
           <p class="body" style="margin-top:var(--sp3)">Every talk is tailored to the audience and context, drawing on lived experience, professional expertise, and evidence-based frameworks to deliver sessions that are both intellectually rigorous and deeply human.</p>
-          <a href="https://bit.ly/TL-enquiry" target="_blank" rel="noopener" class="btn btn-teal" style="margin-top:var(--sp4)">Discuss a custom topic →</a>
+          <a href="https://bit.ly/booking-enquiry-TL" target="_blank" rel="noopener" class="btn btn-teal" style="margin-top:var(--sp4)">Book a Talk or Request a Topic →</a>
         </div>
         <div class="speaking-topics-list">
           <div class="speaking-topic-item"><div class="speaking-topic-icon">🎤</div>Executive Function: The Missing Manual for Schools &amp; Workplaces</div>
@@ -4895,6 +4896,16 @@
 
     const tab = document.getElementById('speaker-tab');
     if (tab) tab.style.display = (id === 'speaking') ? 'flex' : 'none';
+    // Speaking page: talk bookings use their own form instead of the general enquiry form
+    const onSpeaking = id === 'speaking';
+    const floatCta = document.getElementById('float-cta');
+    if (floatCta) floatCta.style.display = onSpeaking ? 'none' : '';
+    ['nav-contact', 'mobile-contact'].forEach(cid => {
+      const el = document.getElementById(cid);
+      if (!el) return;
+      el.href = onSpeaking ? 'https://bit.ly/booking-enquiry-TL' : 'https://bit.ly/TL-enquiry';
+      el.textContent = onSpeaking ? 'Book a Talk ↗' : 'Get in Touch ↗';
+    });
     setTimeout(initReveals, 50);
   }
 
@@ -5212,7 +5223,7 @@
 </script>
 
 <!-- Speaker Enquiry — sticky tab + slide-in drawer -->
-<div id="speaker-tab" class="speaker-tab" onclick="openSpeakerDrawer()" style="display:none">Invite Us to Speak →</div>
+<a id="speaker-tab" class="speaker-tab" href="https://bit.ly/booking-enquiry-TL" target="_blank" rel="noopener" style="display:none;text-decoration:none">Book a Talk →</a>
 <div id="speaker-overlay" class="speaker-overlay" onclick="closeSpeakerDrawer()"></div>
 <div id="speaker-drawer" class="speaker-drawer">
   <div class="speaker-drawer-header">
@@ -5228,7 +5239,7 @@
   </div>
 </div>
 <!-- Floating enquiry button — always visible on every page -->
-<a href="https://bit.ly/TL-enquiry" target="_blank" rel="noopener" class="float-cta" aria-label="Open enquiry form">
+<a href="https://bit.ly/TL-enquiry" target="_blank" rel="noopener" class="float-cta" id="float-cta" aria-label="Open enquiry form">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
   Get in Touch
 </a>
