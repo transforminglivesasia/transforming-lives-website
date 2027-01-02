@@ -39,6 +39,15 @@ const PROFILES = {
     imageHeight: 630,
     icon: '/images/coaching-ef-favicon.png',
   },
+  '/webinars': {
+    type: 'website',
+    title: 'Webinars | Free Recordings | Transforming Lives',
+    shareTitle: 'Webinars | Transforming Lives',
+    desc: 'Free webinar recordings on ADHD, executive function and parenting, with guest experts.',
+    image: `${BASE}/images/webinars-card.jpg`,
+    imageWidth: 1200,
+    imageHeight: 750,
+  },
   '/podcasts': {
     type: 'website',
     title: 'Wired to WORK Differently | Podcast | Transforming Lives',
