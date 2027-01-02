@@ -1009,7 +1009,12 @@
     .nlb-note h3 { font-size:clamp(19px,2.2vw,24px); font-weight:700; letter-spacing:-0.3px; line-height:1.3; margin:0; color:#fff; }
     .nlb-btn { display:inline-flex; margin-top:var(--sp3); background:#fff; color:var(--teal) !important; font-weight:700; text-decoration:none; }
     .nlb-btn:hover { background:var(--off-white); opacity:1; }
-    .nlb-note p { font-size:16px; line-height:1.65; color:rgba(255,255,255,0.92); margin:8px 0 0; }
+    .nlb-note p, .pub-details .nlb-note p { font-size:16px; line-height:1.65; color:#fff; margin:8px 0 0; }
+    .nlb-note h3, .nlb-note em { color:#fff; }
+    .pub-impact { background:var(--gold); color:var(--black); border-radius:var(--r-md); padding:var(--sp4); text-align:center; box-shadow:0 8px 24px rgba(201,150,58,0.3); }
+    .pub-impact .pi-tag { font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; margin:0; }
+    .pub-impact .pi-amt { font-size:clamp(30px,4vw,40px); font-weight:800; letter-spacing:-1px; line-height:1.1; margin:6px 0 4px; }
+    .pub-impact p { font-size:15px; line-height:1.55; margin:0; }
     .pub-cover-front, .pub-cover-back { border-radius: var(--r-md); overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
     .pub-cover-front img, .pub-cover-back img { width: 100%; display: block; }
     .pub-title { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(36px, 4vw, 56px); letter-spacing: -0.5px; line-height: 1.05; color: var(--black); }
@@ -1517,7 +1522,7 @@
           <h2 style="font-size:clamp(20px,2.8vw,32px);font-weight:400;letter-spacing:-0.4px;color:var(--white);line-height:1.25;margin-bottom:var(--sp3)">What does it really feel like to be inside an ADHD teen's mind?</h2>
           <p style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:22px;color:var(--gold);margin-bottom:var(--sp2)">Parent First, ADHD Later</p>
           <p style="font-size:15px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:var(--sp2)">What makes this book extraordinary is its author — Jerome J Wong, a young person with ADHD, writing from the inside out. Refreshing, evidence-based, and deeply honest, it gives parents a rare window into how their teenager truly thinks, feels, and experiences the world. Alongside real Singaporean family stories, it offers practical tools for parents who want to support — not just manage — their child.</p>
-          <p style="font-size:14px;font-weight:600;color:var(--gold);letter-spacing:0.1px;margin-bottom:var(--sp2)">The Charity Edition is sold out. S$4,785.66 was donated to Unlocking ADHD and SPARK Singapore.</p>
+          <p style="font-size:14px;font-weight:600;color:var(--gold);letter-spacing:0.1px;margin-bottom:var(--sp2)">The Charity Edition sold out in two months. S$4,785.66 was donated to Unlocking ADHD and SPARK Singapore.</p>
           <p style="font-size:17px;font-weight:600;color:var(--white);line-height:1.5;margin-bottom:var(--sp4)">📚 Borrow the Charity Edition through the National Library Board, where 10 copies have been donated.</p>
           <div style="display:flex;gap:var(--sp2);flex-wrap:wrap">
             <a href="https://bit.ly/NLB-parentbook" target="_blank" rel="noopener" class="btn" style="background:var(--gold);color:var(--black);font-weight:600;text-decoration:none">Borrow from NLB ↗</a>
@@ -3336,7 +3341,7 @@
   <!-- Sold out / impact banner -->
   <div style="background:var(--teal);padding:var(--sp4) var(--sp4)">
     <div class="container" style="text-align:center">
-      <p style="font-size:clamp(15px,2vw,20px);font-weight:700;color:#fff;letter-spacing:-0.2px;margin:0;line-height:1.4">★ Sold Out — Thank You for Your Support</p>
+      <p style="font-size:clamp(15px,2vw,20px);font-weight:700;color:#fff;letter-spacing:-0.2px;margin:0;line-height:1.4">★ Sold Out in Two Months — Thank You for Your Support</p>
       <p style="font-size:14px;color:rgba(255,255,255,0.88);margin:8px 0 0;line-height:1.6">S$4,785.66 has been donated to <strong style="color:#fff">Unlocking ADHD</strong> and <strong style="color:#fff">SPARK Singapore</strong> through book sales.</p>
       <p style="font-size:15px;font-weight:600;color:#fff;margin:10px 0 0;line-height:1.6">📚 You can still borrow the Charity Edition: 10 copies have been donated to the National Library Board. <a href="https://bit.ly/NLB-parentbook" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">Borrow from NLB ↗</a></p>
     </div>
@@ -3353,6 +3358,11 @@
           <div class="pub-cover-front nb sold-out">
             <img src="images/parent-first-adhd-later.png" alt="Parent First, ADHD Later — front cover" />
             <div class="sold-out-band">Sold Out</div>
+          </div>
+          <div class="pub-impact">
+            <p class="pi-tag">★ Sold out in two months</p>
+            <p class="pi-amt">S$4,785.66</p>
+            <p>donated to <strong>Unlocking ADHD</strong> and <strong>SPARK Singapore</strong> through sales of the Charity Edition. Thank you to everyone who bought a copy.</p>
           </div>
         </div>
 
@@ -3385,10 +3395,6 @@
           </div>
 
           <p>Also included: sections on ADHD, parenting, and support resources contributed by a parent of an ADHD youth.</p>
-          <div style="margin-top:var(--sp3);padding:var(--sp3) var(--sp4);background:rgba(201,150,58,0.07);border-left:4px solid var(--gold);border-radius:0 var(--r-md) var(--r-md) 0">
-            <p style="font-size:14px;font-weight:600;color:var(--gold-dark);margin-bottom:4px">★ Charity Edition — Sold Out</p>
-            <p style="font-size:14px;color:rgba(0,0,0,0.65);line-height:1.6;margin:0">Through book sales, <strong>S$4,785.66</strong> has been donated to two Singapore ADHD charities — <strong>Unlocking ADHD</strong> and <strong>SPARK Singapore</strong>. Thank you to everyone who supported this edition.</p>
-          </div>
         </div>
 
       </div>
@@ -3444,7 +3450,7 @@
   </section>
 
   <div class="container" style="padding-bottom:var(--sp6)">
-    <p style="font-size:13px;color:rgba(0,0,0,0.65);font-style:italic;line-height:1.7">Published by Transforming Lives. The Charity Edition is sold out. S$4,785.66 was donated to Unlocking ADHD and SPARK Singapore through book sales.</p>
+    <p style="font-size:13px;color:rgba(0,0,0,0.65);font-style:italic;line-height:1.7">Published by Transforming Lives. The Charity Edition sold out in two months. S$4,785.66 was donated to Unlocking ADHD and SPARK Singapore through book sales.</p>
   </div>
 
 </div><!-- /products -->
