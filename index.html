@@ -1001,6 +1001,13 @@
     .pub-banner img { display: block; max-width: 780px; width: 100%; margin: 0 auto; border-radius: var(--r-md); box-shadow: 0 8px 40px rgba(0,0,0,0.12); }
     .pub-showcase { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--sp8); align-items: start; padding: var(--sp10) 0 var(--sp6); }
     .pub-covers { display: flex; flex-direction: column; gap: var(--sp3); max-width: 320px; }
+    .sold-out { position:relative; overflow:hidden; }
+    .sold-out-band { position:absolute; left:-25%; right:-25%; top:50%; transform:translateY(-50%) rotate(-28deg); background:rgba(178,34,34,0.94); color:#fff; text-align:center; font-family:var(--mono); font-weight:700; letter-spacing:0.18em; text-transform:uppercase; font-size:clamp(18px,3.2vw,34px); padding:0.45em 0; box-shadow:0 6px 22px rgba(0,0,0,0.35); border-top:3px solid rgba(255,255,255,0.85); border-bottom:3px solid rgba(255,255,255,0.85); pointer-events:none; z-index:2; }
+    .sold-out-band.sm { font-size:clamp(14px,2vw,20px); border-width:2px; }
+    .nlb-note { display:flex; gap:var(--sp3); align-items:flex-start; background:var(--teal); color:#fff; border-radius:var(--r-md); padding:var(--sp5); box-shadow:0 8px 28px rgba(31,138,138,0.25); }
+    .nlb-note .nlb-ic { font-size:34px; line-height:1; flex-shrink:0; }
+    .nlb-note h3 { font-size:clamp(19px,2.2vw,24px); font-weight:700; letter-spacing:-0.3px; line-height:1.3; margin:0; color:#fff; }
+    .nlb-note p { font-size:16px; line-height:1.65; color:rgba(255,255,255,0.92); margin:8px 0 0; }
     .pub-cover-front, .pub-cover-back { border-radius: var(--r-md); overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
     .pub-cover-front img, .pub-cover-back img { width: 100%; display: block; }
     .pub-title { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(36px, 4vw, 56px); letter-spacing: -0.5px; line-height: 1.05; color: var(--black); }
@@ -1500,17 +1507,18 @@
   <section style="background:var(--black);padding:var(--sp10) 0">
     <div class="container">
       <div style="display:flex;gap:var(--sp8);align-items:center;flex-wrap:wrap">
-        <div style="flex:0 0 auto;width:clamp(140px,18vw,220px)">
-          <img src="images/parent-first-adhd-later.png" alt="Parent First, ADHD Later book cover" style="width:100%;border-radius:var(--r-md);box-shadow:0 12px 40px rgba(0,0,0,0.4)" />
+        <div class="sold-out" style="flex:0 0 auto;width:clamp(140px,18vw,220px);border-radius:var(--r-md);box-shadow:0 12px 40px rgba(0,0,0,0.4)">
+          <img src="images/parent-first-adhd-later.png" alt="Parent First, ADHD Later book cover — sold out" style="width:100%;display:block" />
+          <div class="sold-out-band sm">Sold Out</div>
         </div>
         <div style="flex:1;min-width:260px">
           <h2 style="font-size:clamp(20px,2.8vw,32px);font-weight:400;letter-spacing:-0.4px;color:var(--white);line-height:1.25;margin-bottom:var(--sp3)">What does it really feel like to be inside an ADHD teen's mind?</h2>
           <p style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:22px;color:var(--gold);margin-bottom:var(--sp2)">Parent First, ADHD Later</p>
           <p style="font-size:15px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:var(--sp2)">What makes this book extraordinary is its author — Jerome J Wong, a young person with ADHD, writing from the inside out. Refreshing, evidence-based, and deeply honest, it gives parents a rare window into how their teenager truly thinks, feels, and experiences the world. Alongside real Singaporean family stories, it offers practical tools for parents who want to support — not just manage — their child.</p>
-          <p style="font-size:14px;font-weight:600;color:var(--gold);letter-spacing:0.1px;margin-bottom:var(--sp4)">Special Charity Edition: 50% of net proceeds will be donated to two Singapore ADHD charities.</p>
+          <p style="font-size:14px;font-weight:600;color:var(--gold);letter-spacing:0.1px;margin-bottom:var(--sp2)">The Charity Edition is sold out. S$4,785.66 was donated to Unlocking ADHD and SPARK Singapore.</p>
+          <p style="font-size:17px;font-weight:600;color:var(--white);line-height:1.5;margin-bottom:var(--sp4)">📚 Borrow the Charity Edition through the National Library Board.</p>
           <div style="display:flex;gap:var(--sp2);flex-wrap:wrap">
-            <a href="https://parentfirstadhdlater.com" target="_blank" rel="noopener" class="btn" style="background:var(--gold);color:var(--black);font-weight:600">Order now</a>
-            <button onclick="showPage('products')" class="btn btn-glass-light">Learn more about the book</button>
+            <button onclick="showPage('products')" class="btn" style="background:var(--gold);color:var(--black);font-weight:600">Learn more about the book</button>
           </div>
         </div>
       </div>
@@ -1991,7 +1999,7 @@
       </div>
       <div class="pc-incl">
         <div><h3>Coaching</h3><p>One-to-one sessions focused on your experiences, goals and approaches as a parent.</p></div>
-        <div><h3>Consultation</h3><p>A focused session to understand your situation and map practical next steps.</p></div>
+        <div><h3>Neurodivergence Navigation / Consultation</h3><p>A focused session to understand your situation and map practical next steps.</p></div>
         <div><h3>Psychoeducation</h3><p>Understanding ADHD, executive function and neurodivergence in teens and young adults.</p></div>
         <div><h3>Small Groups</h3><p>Connecting with other parents for support, shared learning and encouragement.</p></div>
       </div>
@@ -2837,8 +2845,8 @@
         <div class="service-grid svc-grid-2">
           <div class="service-item svc-offer" style="--accent:#1F8A8A;--tint:rgba(31,138,138,0.08)">
             <div class="svc-top"><div class="svc-icon">🧭</div><div><span class="svc-tag">Start here</span><h3>Neurodivergence Navigation / Consultation</h3></div></div>
-            <div class="svc-mid"><p>A one-hour non-clinical session to help you understand your situation, identify questions to bring to qualified professionals, and map practical next steps for home, school, work or daily life.</p><p style="margin-top:10px">Or choose a <strong style="color:var(--black)">30-minute Short Consultation</strong> to understand the issues and access support in navigating next steps.</p><p style="margin-top:10px">Not sure which service fits? Book a <strong style="color:var(--black)">Discovery Call (S$25 · 30 minutes)</strong> to discuss options and understand your context, so we can recommend the support that would be most appropriate.</p></div>
-            <div class="svc-price svc-price-2"><div><strong>S$70–120</strong><span>Consultation<br>60 minutes</span></div><div><strong>S$60</strong><span>Short Consultation<br>30 minutes</span></div></div>
+            <div class="svc-mid"><p>A one-hour non-clinical session to help you understand your situation, identify questions to bring to qualified professionals, and map practical next steps for home, school, work or daily life.</p><p style="margin-top:10px">Or choose a <strong style="color:var(--black)">30-minute Short Navigation / Consultation</strong> to understand the issues and access support in navigating next steps.</p><p style="margin-top:10px">Not sure which service fits? Book a <strong style="color:var(--black)">Discovery Call (S$25 · 30 minutes)</strong> to discuss options and understand your context, so we can recommend the support that would be most appropriate.</p></div>
+            <div class="svc-price svc-price-2"><div><strong>S$70–120</strong><span>Navigation / Consultation<br>60 minutes</span></div><div><strong>S$60</strong><span>Short Navigation / Consultation<br>30 minutes</span></div></div>
             <div style="padding:0 28px"><p class="promo-note"><span>Limited-time promotion</span> Teresa Chua: <strong>S$70</strong> per 60-minute session <s>S$100</s></p></div>
             <div class="svc-who"><p>Your coaches</p><div class="svc-chips"><a class="svc-chip" onclick="showPage('teresachua')"><img src="images/teresa-chua.png" alt="" />Teresa Chua</a><a class="svc-chip" onclick="showPage('moonlakelee')"><img src="images/founder.jpg" alt="" />Moonlake Lee</a></div></div>
           </div>
@@ -2875,7 +2883,7 @@
         <div style="margin-top:var(--sp5)">
           <p style="font-size:17px;font-weight:600;letter-spacing:-0.2px;margin-bottom:var(--sp3)">Ready to get started?</p>
           <div style="display:flex;gap:var(--sp2);flex-wrap:wrap;align-items:center">
-            <a id="book-consult" href="https://bit.ly/TL-enquiry" target="_blank" rel="noopener" class="btn btn-teal">Book a Consultation</a>
+            <a id="book-consult" href="https://bit.ly/TL-enquiry" target="_blank" rel="noopener" class="btn btn-teal">Book a Navigation / Consultation</a>
             <button onclick="showPage('coaching')" class="btn btn-outline">Meet our coaches</button>
             <button onclick="showPage('testimonials')" class="btn btn-outline">Read what people say →</button>
           </div>
@@ -3055,11 +3063,12 @@
         </div>
 
         <div class="psy-card">
-          <div class="psy-media" style="background:#F5F4F1"><img src="images/parent-first-adhd-later.png" alt="Parent First, ADHD Later — book cover" style="object-fit:contain;padding:16px;box-sizing:border-box" /></div>
+          <div class="psy-media sold-out" style="background:#F5F4F1"><img src="images/parent-first-adhd-later.png" alt="Parent First, ADHD Later — book cover, sold out" style="object-fit:contain;padding:16px;box-sizing:border-box" /><div class="sold-out-band sm">Sold Out</div></div>
           <div class="psy-body">
             <p class="label" style="margin:0">Books</p>
             <h3>Parent First, ADHD Later</h3>
             <p>Our book for parents of ADHD teens and young adults — practical, honest and grounded in real family life.</p>
+            <p style="font-weight:600;color:var(--teal)">📚 The Charity Edition is sold out, but you can borrow it through the National Library Board.</p>
             <div class="psy-actions">
               <button class="btn btn-teal" onclick="showPage('products')">About the Book →</button>
             </div>
@@ -3119,7 +3128,7 @@
         <a class="wbx-card" href="https://bit.ly/EFwebinar-parents" target="_blank" rel="noopener">
           <span class="wbx-thumb"><img src="images/webinar-thumb-ef-teens.jpg" alt="Understanding Executive Function: Helping Teens Move from Knowing to Doing — webinar with Woo Mei Hui" loading="lazy" /><span class="wbx-play"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></span>
           <span class="wbx-body">
-            <span class="ep-num">Recording</span>
+            <span class="ep-num">Recorded · 14 September 2026</span>
             <h3>Understanding Executive Function: Helping Teens Move from Knowing to Doing</h3>
             <span class="ep-guest"><strong>Woo Mei Hui</strong>, Senior Educational Psychologist</span>
             <span class="wbx-desc">What executive function is, and how parents can help teens turn what they know into what they do.</span>
@@ -3325,6 +3334,7 @@
     <div class="container" style="text-align:center">
       <p style="font-size:clamp(15px,2vw,20px);font-weight:700;color:#fff;letter-spacing:-0.2px;margin:0;line-height:1.4">★ Sold Out — Thank You for Your Support</p>
       <p style="font-size:14px;color:rgba(255,255,255,0.88);margin:8px 0 0;line-height:1.6">S$4,785.66 has been donated to <strong style="color:#fff">Unlocking ADHD</strong> and <strong style="color:#fff">SPARK Singapore</strong> through book sales.</p>
+      <p style="font-size:15px;font-weight:600;color:#fff;margin:10px 0 0;line-height:1.6">📚 You can still borrow the Charity Edition through the National Library Board.</p>
     </div>
   </div>
 
@@ -3336,9 +3346,9 @@
 
         <!-- Covers -->
         <div class="pub-covers">
-          <div class="pub-cover-front nb" style="position:relative">
+          <div class="pub-cover-front nb sold-out">
             <img src="images/parent-first-adhd-later.png" alt="Parent First, ADHD Later — front cover" />
-            <div style="position:absolute;top:18px;left:50%;transform:translateX(-50%) rotate(-10deg);background:#B22222;color:#fff;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:7px 22px;border-radius:3px;box-shadow:0 4px 16px rgba(0,0,0,0.3);white-space:nowrap">Sold Out</div>
+            <div class="sold-out-band">Sold Out</div>
           </div>
         </div>
 
@@ -3349,6 +3359,14 @@
           </div>
           <h2 class="pub-title">Parent First,<br>ADHD Later</h2>
           <p class="book-subtitle" style="margin-top:8px">The Support Seldom Talked About</p>
+
+          <div class="nlb-note" style="margin-top:var(--sp5)">
+            <span class="nlb-ic" aria-hidden="true">📚</span>
+            <div>
+              <h3>Borrow the Charity Edition from the National Library Board</h3>
+              <p>Printed copies are sold out, but you can still read the Charity Edition of <em>Parent First, ADHD Later</em>. Copies have been donated to the National Library Board (NLB): search for the title in the NLB catalogue or ask at your local library.</p>
+            </div>
+          </div>
 
           <p style="margin-top:var(--sp4)">What does it really look like to parent a teen with ADHD — especially when emotions run high and support feels hard to find? Based on the real lived experience of Singaporeans, this book sheds light on the emotional dynamics that shape family life.</p>
 
@@ -3365,11 +3383,6 @@
           <div style="margin-top:var(--sp3);padding:var(--sp3) var(--sp4);background:rgba(201,150,58,0.07);border-left:4px solid var(--gold);border-radius:0 var(--r-md) var(--r-md) 0">
             <p style="font-size:14px;font-weight:600;color:var(--gold-dark);margin-bottom:4px">★ Charity Edition — Sold Out</p>
             <p style="font-size:14px;color:rgba(0,0,0,0.65);line-height:1.6;margin:0">Through book sales, <strong>S$4,785.66</strong> has been donated to two Singapore ADHD charities — <strong>Unlocking ADHD</strong> and <strong>SPARK Singapore</strong>. Thank you to everyone who supported this edition.</p>
-          </div>
-
-          <div style="margin-top:var(--sp4);padding:var(--sp3) var(--sp4);background:rgba(31,138,138,0.06);border-left:4px solid var(--teal);border-radius:0 var(--r-md) var(--r-md) 0">
-            <p style="font-size:14px;font-weight:600;color:var(--teal);margin-bottom:4px">📚 Available at the Library</p>
-            <p style="font-size:14px;color:rgba(0,0,0,0.65);line-height:1.6;margin:0">10 copies have been donated to the library — you can borrow a copy and loan it out to others. Ask at your local branch.</p>
           </div>
         </div>
 
