@@ -1051,6 +1051,20 @@
     .wb-text span { font-size:12px; color:var(--teal); font-weight:600; }
     @media (max-width: 480px) { .wb-item { grid-template-columns:1fr; gap:10px; } }
     .ep-grid { display:flex; flex-direction:column; gap:var(--sp3); margin-top:var(--sp5); max-width:900px; }
+    .wbx-grid { display:flex; flex-direction:column; gap:var(--sp4); margin-top:var(--sp5); max-width:1000px; }
+    .wbx-card { display:grid; grid-template-columns:360px 1fr; background:var(--white); border:1.5px solid var(--border); border-radius:var(--r-md); overflow:hidden; box-shadow:0 2px 16px rgba(0,0,0,0.06); text-decoration:none; color:inherit; transition:transform .2s, box-shadow .2s; }
+    .wbx-card:hover { transform:translateY(-3px); box-shadow:0 12px 32px rgba(0,0,0,0.1); }
+    .wbx-thumb { position:relative; aspect-ratio:16/9; background:#01434A; overflow:hidden; align-self:center; }
+    .wbx-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+    .wbx-play { position:absolute; right:12px; bottom:12px; width:42px; height:42px; border-radius:50%; background:var(--teal); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,0.3); }
+    .wbx-body { padding:22px 26px; display:flex; flex-direction:column; gap:8px; justify-content:center; }
+    .wbx-body h3 { font-size:clamp(19px,2vw,22px); font-weight:700; letter-spacing:-0.3px; margin:0; line-height:1.3; }
+    .wbx-desc { font-size:15px; color:rgba(0,0,0,0.62); line-height:1.6; }
+    .wbx-cta { font-size:14px; font-weight:700; color:var(--teal); margin-top:4px; }
+    .wbx-next { margin-top:var(--sp8); max-width:1000px; display:flex; align-items:center; justify-content:space-between; gap:var(--sp4); flex-wrap:wrap; background:rgba(31,138,138,0.07); border-radius:var(--r-md); padding:var(--sp5); }
+    .wbx-next h3 { font-size:20px; font-weight:700; margin:0; }
+    .wbx-next p { margin:6px 0 0; color:rgba(0,0,0,0.62); font-size:15px; }
+    @media (max-width: 760px) { .wbx-card { grid-template-columns:1fr; } .wbx-body { padding:16px 18px 20px; } }
     .ep-card { background:var(--white); border:1.5px solid var(--border); border-radius:var(--r-md); overflow:hidden; box-shadow:0 2px 16px rgba(0,0,0,0.06); display:grid; grid-template-columns:200px 1fr; align-items:stretch; }
     .ep-card img { width:200px; height:200px; object-fit:cover; display:block; align-self:center; }
     @media (max-width: 600px) { .ep-card { grid-template-columns:110px 1fr; } .ep-card img { width:110px; height:110px; align-self:start; } }
@@ -2990,6 +3004,9 @@
                 <span class="wb-text"><strong>Ready to Launch: Preparing Young Adults for the Next Stage of Life</strong><span>With Seraphine Ann Chia · Watch ↗</span></span>
               </a>
             </div>
+            <div class="psy-actions">
+              <button class="btn btn-teal" onclick="showPage('webinars')">View All Webinars →</button>
+            </div>
           </div>
         </div>
 
@@ -3054,6 +3071,84 @@
   </section>
 
 </div><!-- /psychoeducation -->
+
+<!-- ══════════════════════════════════════════════════════════
+     WEBINARS — all recordings
+══════════════════════════════════════════════════════════ -->
+<div id="page-webinars" class="page">
+
+  <section class="page-hero page-hero-teal">
+    <div class="container">
+      <p class="label">Psychoeducation · Webinars</p>
+      <h1 class="h-section">Webinars</h1>
+      <p class="body-lg">Recordings of our free webinars on ADHD, executive function and parenting, with guest experts and lived-experience voices.</p>
+    </div>
+  </section>
+
+  <div style="background:var(--off-white);border-bottom:1px solid var(--border);padding:12px 0">
+    <div class="container" style="display:flex;align-items:center;gap:16px;font-size:13px;flex-wrap:wrap">
+      <a onclick="showPage('psychoeducation')" style="color:rgba(0,0,0,0.5);cursor:pointer;text-decoration:none">← Psychoeducation</a>
+    </div>
+  </div>
+
+  <section style="padding:var(--sp10) 0">
+    <div class="container">
+      <h2 class="h-sub">Recordings</h2>
+      <p class="body" style="margin-top:var(--sp2);color:rgba(0,0,0,0.6)">4 webinars · new recordings are added as they become available.</p>
+      <div class="wbx-grid">
+        <a class="wbx-card" href="https://bit.ly/ADHDgirlswomenseniors-DrNadeau" target="_blank" rel="noopener">
+          <span class="wbx-thumb"><img src="images/webinar-thumb-adhd-lifespan.jpg" alt="ADHD Across the Lifespan: Girls, Women &amp; Mature Adults — webinar with Dr Kathleen G. Nadeau" loading="lazy" /><span class="wbx-play"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></span>
+          <span class="wbx-body">
+            <span class="ep-num">Recorded · 8 October 2026</span>
+            <h3>ADHD Across the Lifespan: Girls, Women &amp; Mature Adults</h3>
+            <span class="ep-guest"><strong>Dr Kathleen G. Nadeau</strong>, Clinical Psychologist, in conversation with Moonlake Lee</span>
+            <span class="wbx-desc">A leading authority on ADHD in women and girls on how ADHD shows up differently for girls, women and mature adults.</span>
+            <span class="wbx-cta">Watch the recording ↗</span>
+          </span>
+        </a>
+        <a class="wbx-card" href="https://youtu.be/ROfKregOd_k" target="_blank" rel="noopener">
+          <span class="wbx-thumb"><img src="https://i.ytimg.com/vi/ROfKregOd_k/hqdefault.jpg" onerror="this.onerror=null;this.src='images/webinar-beyond-study-harder.webp';this.style.objectPosition='center 20%'" alt="Beyond Study Harder — webinar with Footprints Student Care" loading="lazy" /><span class="wbx-play"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></span>
+          <span class="wbx-body">
+            <span class="ep-num">Recorded · 18 November 2026</span>
+            <h3>Beyond Study Harder: Executive Function for the Primary School Years</h3>
+            <span class="ep-guest"><strong>Jean Ho</strong> and <strong>Melody Ching</strong>, Co-Founders of Footprints Student Care</span>
+            <span class="wbx-desc">Building executive function skills in the primary school years, with practical ideas for parents and educators.</span>
+            <span class="wbx-cta">Watch the recording ↗</span>
+          </span>
+        </a>
+        <a class="wbx-card" href="https://bit.ly/EFwebinar-parents" target="_blank" rel="noopener">
+          <span class="wbx-thumb"><img src="images/webinar-thumb-ef-teens.jpg" alt="Understanding Executive Function: Helping Teens Move from Knowing to Doing — webinar with Woo Mei Hui" loading="lazy" /><span class="wbx-play"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></span>
+          <span class="wbx-body">
+            <span class="ep-num">Recording</span>
+            <h3>Understanding Executive Function: Helping Teens Move from Knowing to Doing</h3>
+            <span class="ep-guest"><strong>Woo Mei Hui</strong>, Senior Educational Psychologist</span>
+            <span class="wbx-desc">What executive function is, and how parents can help teens turn what they know into what they do.</span>
+            <span class="wbx-cta">Watch the recording ↗</span>
+          </span>
+        </a>
+        <a class="wbx-card" href="https://bit.ly/readytolaunch-webinar" target="_blank" rel="noopener">
+          <span class="wbx-thumb"><img src="images/webinar-thumb-ready-to-launch.jpg" alt="Ready to Launch: Preparing Young Adults for the Next Stage of Life — webinar with Seraphine Ann Chia" loading="lazy" /><span class="wbx-play"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></span>
+          <span class="wbx-body">
+            <span class="ep-num">Recorded · 15 October 2026</span>
+            <h3>Ready to Launch: Preparing Young Adults for the Next Stage of Life</h3>
+            <span class="ep-guest"><strong>Seraphine Ann Chia</strong>, Founder of With SERA, in conversation with Moonlake Lee</span>
+            <span class="wbx-desc">Helping parents prepare their young adult for the next stage of life, from readiness gaps to practical next steps.</span>
+            <span class="wbx-cta">Watch the recording ↗</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="wbx-next">
+        <div>
+          <h3>Upcoming webinars</h3>
+          <p>New webinars and workshops are announced on our Speaking &amp; Events page.</p>
+        </div>
+        <button class="btn btn-teal" onclick="showPage('speaking')">See Upcoming Events →</button>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /webinars -->
 
 <!-- ══════════════════════════════════════════════════════════
      PODCASTS — Wired to WORK Differently
@@ -4636,10 +4731,10 @@
 
 
 <script>
-  const pages = ['home','about','team','coaching','parentcoaching','efcoaching','moonlakelee','ravenlim','dasiyahdezwart','geniehoe','teresachua','alisacheng','services','psychoeducation','podcasts','products','blog','speaking','media','testimonials','opportunities','contact','privacy','terms'];
+  const pages = ['home','about','team','coaching','parentcoaching','efcoaching','moonlakelee','ravenlim','dasiyahdezwart','geniehoe','teresachua','alisacheng','services','psychoeducation','webinars','podcasts','products','blog','speaking','media','testimonials','opportunities','contact','privacy','terms'];
 
-  const slugToPage = { '/': 'home', '/about': 'about', '/team': 'team', '/coaching': 'coaching', '/parent-coaching': 'parentcoaching', '/parent-support': 'parentcoaching', '/family-support': 'parentcoaching', '/executive-function-coaching': 'efcoaching', '/moonlakelee': 'moonlakelee', '/ravenlim': 'ravenlim', '/dasiyahdezwart': 'dasiyahdezwart', '/geniehoe': 'geniehoe', '/teresachua': 'teresachua', '/alisacheng': 'alisacheng', '/founder': 'moonlakelee', '/services': 'services', '/publications': 'products', '/products': 'products', '/blog': 'blog', '/psychoeducation': 'psychoeducation', '/podcasts': 'podcasts', '/speaking': 'speaking', '/media': 'media', '/testimonials': 'testimonials', '/opportunities': 'opportunities', '/contact': 'contact', '/privacy': 'privacy', '/terms': 'terms' };
-  const pageToSlug = { home: '/', about: '/about', team: '/team', coaching: '/coaching', parentcoaching: '/family-support', efcoaching: '/executive-function-coaching', moonlakelee: '/moonlakelee', ravenlim: '/ravenlim', dasiyahdezwart: '/dasiyahdezwart', geniehoe: '/geniehoe', teresachua: '/teresachua', alisacheng: '/alisacheng', services: '/services', psychoeducation: '/psychoeducation', podcasts: '/podcasts', products: '/publications', blog: '/blog', speaking: '/speaking', media: '/media', testimonials: '/testimonials', opportunities: '/opportunities', contact: '/contact', privacy: '/privacy', terms: '/terms' };
+  const slugToPage = { '/': 'home', '/about': 'about', '/team': 'team', '/coaching': 'coaching', '/parent-coaching': 'parentcoaching', '/parent-support': 'parentcoaching', '/family-support': 'parentcoaching', '/executive-function-coaching': 'efcoaching', '/moonlakelee': 'moonlakelee', '/ravenlim': 'ravenlim', '/dasiyahdezwart': 'dasiyahdezwart', '/geniehoe': 'geniehoe', '/teresachua': 'teresachua', '/alisacheng': 'alisacheng', '/founder': 'moonlakelee', '/services': 'services', '/publications': 'products', '/products': 'products', '/blog': 'blog', '/psychoeducation': 'psychoeducation', '/webinars': 'webinars', '/podcasts': 'podcasts', '/speaking': 'speaking', '/media': 'media', '/testimonials': 'testimonials', '/opportunities': 'opportunities', '/contact': 'contact', '/privacy': 'privacy', '/terms': 'terms' };
+  const pageToSlug = { home: '/', about: '/about', team: '/team', coaching: '/coaching', parentcoaching: '/family-support', efcoaching: '/executive-function-coaching', moonlakelee: '/moonlakelee', ravenlim: '/ravenlim', dasiyahdezwart: '/dasiyahdezwart', geniehoe: '/geniehoe', teresachua: '/teresachua', alisacheng: '/alisacheng', services: '/services', psychoeducation: '/psychoeducation', webinars: '/webinars', podcasts: '/podcasts', products: '/publications', blog: '/blog', speaking: '/speaking', media: '/media', testimonials: '/testimonials', opportunities: '/opportunities', contact: '/contact', privacy: '/privacy', terms: '/terms' };
 
   function scrollToSection(anchorId) {
     showPage('services');
@@ -4678,7 +4773,7 @@
       if (n) n.classList.remove('active');
     });
     document.getElementById('page-' + id).classList.add('active');
-    const navParent = { parentcoaching: 'coaching', efcoaching: 'coaching', products: 'psychoeducation', blog: 'psychoeducation', podcasts: 'psychoeducation' };
+    const navParent = { parentcoaching: 'coaching', efcoaching: 'coaching', products: 'psychoeducation', blog: 'psychoeducation', podcasts: 'psychoeducation', webinars: 'psychoeducation' };
     const n = document.getElementById('nav-' + (navParent[id] || id));
     if (n) n.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -4699,6 +4794,7 @@
       services: 'Coaching & Psychoeducation Services | Transforming Lives',
       psychoeducation: 'Psychoeducation | Webinars, Podcasts, Newsletter & Books | Transforming Lives',
       podcasts: 'Wired to WORK Differently | Podcast | Transforming Lives',
+      webinars: 'Webinars | Free Recordings | Transforming Lives',
       products: 'Parent First, ADHD Later | Psychoeducation | Transforming Lives',
       blog: 'ADHD Life & Musings | Psychoeducation | Transforming Lives',
       speaking: 'Speaking & Events | Transforming Lives',
@@ -4747,6 +4843,7 @@
       alisacheng:   'Alisa Cheng is an Executive Function Associate Coach at Transforming Lives, supporting students and young adults in building practical strategies to plan, prioritise, and follow through.',
       geniehoe:     'Genie Hoe is the Operations Administrator at Transforming Lives, bringing HR experience and lived experience as a parent of a neurodivergent child to her role.',
       services:     'Coaching and psychoeducation services from Transforming Lives — for parents, adults, schools, and organisations navigating executive function, neurodivergence, and neuroinclusion.',
+      webinars: 'Recordings of free Transforming Lives webinars on ADHD, executive function and parenting, with guest experts and lived-experience voices.',
       podcasts: 'Wired to WORK Differently — a podcast by Transforming Lives on how different minds navigate work. Listen on YouTube and Spotify.',
       psychoeducation: 'Psychoeducation from Transforming Lives — free webinars, the Wired to LIVE Differently podcasts, the ADHD Life & Musings newsletter, and the book Parent First, ADHD Later.',
       products:     'Publications from Transforming Lives, including Parent First, ADHD Later — practical resources for families, parents, and educators navigating neurodivergence in Singapore.',
