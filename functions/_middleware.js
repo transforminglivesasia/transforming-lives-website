@@ -31,7 +31,7 @@ const PROFILES = {
   },
   '/coaching': {
     type: 'website',
-    title: 'Coaching and Family Support | Our Coaches & Fees | Transforming Lives',
+    title: 'Executive Function Coaching | Our Coaches & Fees | Transforming Lives',
     desc: 'Practical executive function coaching to plan, start and follow through, from people who get it, at a fee within reach.',
     shareTitle: 'Executive Function Coaching | Transforming Lives',
     image: `${BASE}/images/coaching-ef-share.png`,
