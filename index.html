@@ -539,6 +539,12 @@
     .cc-btn { background:var(--accent); color:#fff !important; font-size:15px !important; font-weight:700; padding:12px 22px; border-radius:999px; transition:background .15s; }
     .cx-choose2 > a:hover .cc-btn { background:var(--accent-dark); }
     @media (max-width: 760px) { .cx-choose2 { grid-template-columns:1fr; } .cc-body { padding:22px 20px 24px; } }
+    .cx-single { grid-template-columns:1fr; }
+    @media (min-width: 761px) {
+      .cx-single > a { flex-direction:row; }
+      .cx-single .cc-img { flex:0 0 46%; aspect-ratio:auto; min-height:360px; border-bottom:none; border-right:6px solid var(--accent); }
+      .cx-single .cc-body { padding:34px 36px; justify-content:center; }
+    }
     /* Parent coaching page */
     .pc-incl { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:var(--sp5); }
     .pc-incl > div { background:var(--white); border:1px solid var(--border); border-radius:18px; padding:24px 22px; box-shadow:0 6px 20px rgba(0,0,0,0.05); border-top:5px solid var(--teal); }
@@ -1851,7 +1857,7 @@
 
   <section style="padding:var(--sp10) 0">
     <div class="container" style="max-width:1000px">
-      <div class="cx-choose2">
+      <div class="cx-choose2 cx-single">
         <a onclick="showPage('efcoaching')" style="--accent:#1F8A8A;--accent-dark:#146060;--tint:rgba(31,138,138,0.08)">
           <div class="cc-img"><img src="images/ef-starting.jpg" alt="Illustration of a puzzled man between two question marks" /><span class="cc-badge">Students, young adults &amp; professionals</span></div>
           <div class="cc-body">
@@ -1863,19 +1869,6 @@
               <li>Regulating emotions when things don't go as planned</li>
             </ul>
             <div class="cc-foot"><div><strong>S$50–120</strong><span>per 60-minute session</span></div><span class="cc-btn">Explore →</span></div>
-          </div>
-        </a>
-        <a onclick="showPage('parentcoaching')" style="--accent:#C9963A;--accent-dark:#9C7020;--tint:rgba(201,150,58,0.10)">
-          <div class="cc-img"><img src="images/parent-coaching-mum-teen-v3.jpg" alt="Illustration of a parent and a teenager sitting together on a sofa, talking" /><span class="cc-badge">For parents</span></div>
-          <div class="cc-body">
-            <h3>Family Support</h3>
-            <p>Coaching, consultation, psychoeducation and small-group support for parents of neurodivergent teens and young adults, so you can better understand your teen or young adult's needs and build a supportive home environment.</p>
-            <ul>
-              <li>Understand your teen or young adult's strengths and needs</li>
-              <li>Strengthen communication and relationships at home</li>
-              <li>Practical approaches to try, including Collaborative &amp; Proactive Solutions</li>
-            </ul>
-            <div class="cc-foot"><div><strong>S$70–120</strong><span>per 60-minute session</span></div><span class="cc-btn">Explore →</span></div>
           </div>
         </a>
       </div>
